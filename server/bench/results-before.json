@@ -1,0 +1,347 @@
+{
+  "label": "before",
+  "createdAt": "2026-12-13T09:55:22.948Z",
+  "environment": {
+    "node": "v24.24.0",
+    "mongo": "8.3.18",
+    "platform": "Linux 6.18.58.1-microsoft-standard-WSL2 x64",
+    "cpu": "Intel(R) Core(TM) 7 240H",
+    "cpuCount": 16,
+    "totalMemGB": 7.56
+  },
+  "products": 50000,
+  "indexes": [
+    "_id_",
+    "slug_1"
+  ],
+  "targets": {
+    "category": "laptops",
+    "categoryCount": 7007,
+    "brands": [
+      "Lenovo",
+      "HP",
+      "Dell"
+    ],
+    "minPrice": 4000000,
+    "maxPrice": 9000000
+  },
+  "warmupRuns": 10,
+  "timedRuns": 100,
+  "results": [
+    {
+      "id": "Q1",
+      "desc": "category, sort rating_desc",
+      "kind": "items",
+      "query": {
+        "category": "laptops",
+        "pageSize": 24,
+        "page": 1,
+        "sort": "rating_desc"
+      },
+      "timing": {
+        "runs": 100,
+        "p50": 14,
+        "p95": 15.92,
+        "p99": 16.49,
+        "min": 12.52,
+        "max": 16.66,
+        "mean": 14.17
+      },
+      "plan": {
+        "stages": [
+          "PROJECTION_SIMPLE",
+          "SORT",
+          "COLLSCAN"
+        ],
+        "keysExamined": 0,
+        "totalDocsExamined": 50000,
+        "nReturned": 24,
+        "executionTimeMillis": 20
+      }
+    },
+    {
+      "id": "Q2",
+      "desc": "category, sort price_asc",
+      "kind": "items",
+      "query": {
+        "category": "laptops",
+        "pageSize": 24,
+        "page": 1,
+        "sort": "price_asc"
+      },
+      "timing": {
+        "runs": 100,
+        "p50": 13.56,
+        "p95": 15.87,
+        "p99": 16.37,
+        "min": 11.83,
+        "max": 16.49,
+        "mean": 13.69
+      },
+      "plan": {
+        "stages": [
+          "PROJECTION_SIMPLE",
+          "SORT",
+          "COLLSCAN"
+        ],
+        "keysExamined": 0,
+        "totalDocsExamined": 50000,
+        "nReturned": 24,
+        "executionTimeMillis": 22
+      }
+    },
+    {
+      "id": "Q3",
+      "desc": "category + price range, price_asc",
+      "kind": "items",
+      "query": {
+        "category": "laptops",
+        "pageSize": 24,
+        "page": 1,
+        "minPrice": 4000000,
+        "maxPrice": 9000000,
+        "sort": "price_asc"
+      },
+      "timing": {
+        "runs": 100,
+        "p50": 13.77,
+        "p95": 15.85,
+        "p99": 16.47,
+        "min": 12.28,
+        "max": 20.95,
+        "mean": 14
+      },
+      "plan": {
+        "stages": [
+          "PROJECTION_SIMPLE",
+          "SORT",
+          "COLLSCAN"
+        ],
+        "keysExamined": 0,
+        "totalDocsExamined": 50000,
+        "nReturned": 24,
+        "executionTimeMillis": 21
+      }
+    },
+    {
+      "id": "Q4",
+      "desc": "category + 1 brand, price_asc",
+      "kind": "items",
+      "query": {
+        "category": "laptops",
+        "pageSize": 24,
+        "page": 1,
+        "brand": [
+          "Lenovo"
+        ],
+        "sort": "price_asc"
+      },
+      "timing": {
+        "runs": 100,
+        "p50": 12.86,
+        "p95": 14.73,
+        "p99": 15.46,
+        "min": 11.14,
+        "max": 15.81,
+        "mean": 12.96
+      },
+      "plan": {
+        "stages": [
+          "PROJECTION_SIMPLE",
+          "SORT",
+          "COLLSCAN"
+        ],
+        "keysExamined": 0,
+        "totalDocsExamined": 50000,
+        "nReturned": 24,
+        "executionTimeMillis": 21
+      }
+    },
+    {
+      "id": "Q5",
+      "desc": "category + 3 brands ($in), price_asc",
+      "kind": "items",
+      "query": {
+        "category": "laptops",
+        "pageSize": 24,
+        "page": 1,
+        "brand": [
+          "Lenovo",
+          "HP",
+          "Dell"
+        ],
+        "sort": "price_asc"
+      },
+      "timing": {
+        "runs": 100,
+        "p50": 14.07,
+        "p95": 15.83,
+        "p99": 16.41,
+        "min": 12.36,
+        "max": 17.12,
+        "mean": 14.24
+      },
+      "plan": {
+        "stages": [
+          "PROJECTION_SIMPLE",
+          "SORT",
+          "COLLSCAN"
+        ],
+        "keysExamined": 0,
+        "totalDocsExamined": 50000,
+        "nReturned": 24,
+        "executionTimeMillis": 21
+      }
+    },
+    {
+      "id": "Q6",
+      "desc": "category + 3 brands + price range + minRating 4, price_asc",
+      "kind": "items",
+      "query": {
+        "category": "laptops",
+        "pageSize": 24,
+        "page": 1,
+        "brand": [
+          "Lenovo",
+          "HP",
+          "Dell"
+        ],
+        "minPrice": 4000000,
+        "maxPrice": 9000000,
+        "minRating": 4,
+        "sort": "price_asc"
+      },
+      "timing": {
+        "runs": 100,
+        "p50": 14.02,
+        "p95": 15.8,
+        "p99": 17.65,
+        "min": 12.33,
+        "max": 17.93,
+        "mean": 14.1
+      },
+      "plan": {
+        "stages": [
+          "PROJECTION_SIMPLE",
+          "SORT",
+          "COLLSCAN"
+        ],
+        "keysExamined": 0,
+        "totalDocsExamined": 50000,
+        "nReturned": 24,
+        "executionTimeMillis": 22
+      }
+    },
+    {
+      "id": "Q7",
+      "desc": "countDocuments with the Q6 filter",
+      "kind": "count",
+      "query": {
+        "category": "laptops",
+        "pageSize": 24,
+        "page": 1,
+        "brand": [
+          "Lenovo",
+          "HP",
+          "Dell"
+        ],
+        "minPrice": 4000000,
+        "maxPrice": 9000000,
+        "minRating": 4,
+        "sort": "price_asc"
+      },
+      "timing": {
+        "runs": 100,
+        "p50": 9.93,
+        "p95": 11.89,
+        "p99": 12.17,
+        "min": 8.64,
+        "max": 12.59,
+        "mean": 10.09
+      },
+      "plan": {
+        "stages": [
+          "GROUP",
+          "COLLSCAN"
+        ],
+        "keysExamined": 0,
+        "totalDocsExamined": 50000,
+        "nReturned": 1,
+        "executionTimeMillis": 13
+      }
+    },
+    {
+      "id": "Q8",
+      "desc": "brand facet aggregation for Q6 (no brand filter)",
+      "kind": "brandFacet",
+      "query": {
+        "category": "laptops",
+        "pageSize": 24,
+        "page": 1,
+        "brand": [
+          "Lenovo",
+          "HP",
+          "Dell"
+        ],
+        "minPrice": 4000000,
+        "maxPrice": 9000000,
+        "minRating": 4,
+        "sort": "price_asc"
+      },
+      "timing": {
+        "runs": 100,
+        "p50": 10.8,
+        "p95": 13.1,
+        "p99": 14.09,
+        "min": 8.98,
+        "max": 15.02,
+        "mean": 11.03
+      },
+      "plan": {
+        "stages": [
+          "GROUP",
+          "COLLSCAN"
+        ],
+        "keysExamined": 0,
+        "totalDocsExamined": 50000,
+        "nReturned": 8,
+        "executionTimeMillis": 12
+      }
+    },
+    {
+      "id": "Q9",
+      "desc": "Q4 on page 40 (deep skip)",
+      "kind": "items",
+      "query": {
+        "category": "laptops",
+        "pageSize": 24,
+        "page": 40,
+        "brand": [
+          "Lenovo"
+        ],
+        "sort": "price_asc"
+      },
+      "timing": {
+        "runs": 100,
+        "p50": 13.83,
+        "p95": 15.92,
+        "p99": 17.71,
+        "min": 11.87,
+        "max": 20.5,
+        "mean": 14.07
+      },
+      "plan": {
+        "stages": [
+          "PROJECTION_SIMPLE",
+          "SKIP",
+          "SORT",
+          "COLLSCAN"
+        ],
+        "keysExamined": 0,
+        "totalDocsExamined": 50000,
+        "nReturned": 24,
+        "executionTimeMillis": 25
+      }
+    }
+  ]
+}

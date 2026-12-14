@@ -1,0 +1,74 @@
+name: mern-shop
+
+services:
+  mongo:
+    image: mongo:8
+    # Single-node replica set: needed for multi-document transactions (orders).
+    command: ['--replSet', 'rs0', '--bind_ip_all']
+    volumes:
+      - mongo-data:/data/db
+    # Exposed on localhost only, for running the API on the host
+    # (mongodb://localhost:27017/shop?directConnection=true) and for mongosh.
+    ports:
+      - '127.0.0.1:27017:27017'
+    healthcheck:
+      # Initiates the replica set on first run; afterwards just reports status.
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] }).ok }"
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
+  api:
+    build: ./server
+    env_file: .env
+    # Benchmark results (scripts/benchmark.js) are written here, onto the host.
+    volumes:
+      - ./server/bench:/app/bench
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:4000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    restart: unless-stopped
+
+  client:
+    build: ./client
+    ports:
+      - '8080:8080'
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # One-off job: docker compose --profile tools run --rm seed
+  seed:
+    build: ./server
+    env_file: .env
+    environment:
+      NODE_ENV: production
+    command: ['node', 'scripts/seed.js']
+    profiles: ['tools']
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
